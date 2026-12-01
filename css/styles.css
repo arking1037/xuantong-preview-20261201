@@ -11,11 +11,11 @@
   --muted: #9AA6A8;
   --quiet: #899597;
 
-  --accent: #4A9AA3;
-  --accent-bright: #6EB8BE;
-  --accent-dim: #1A2E31;
-  --accent-ink: #0E1A1C;
-  --accent-line: #3E6469;
+  --accent: #6e0f4b;
+  --accent-bright: #ae0055;
+  --accent-dim: #35242f;
+  --accent-ink: #f0f0f0;
+  --accent-line: #8d0a53;
 
   --danger: #E79799;
   --danger-bg: #332226;
@@ -27,8 +27,8 @@
   --pending-bg: #24313B;
   --pending-line: #425865;
 
-  --map-ground: #253134;
-  --map-label: #BECDCF;
+  --map-ground: #273735;
+  --map-label: #dde6dd;
   --shadow: #000;
   --radius: 15px;
   --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
@@ -137,6 +137,8 @@ h3 { font-size: 14px; line-height: 1.5; font-weight: 680; }
   border-bottom: 1px solid var(--line);
 }
 .wordmark { display: flex; gap: 9px; align-items: center; font-size: 23px; font-weight: 760; letter-spacing: .14em; }
+.wordmark:not(:has(#brand-name:not(:empty))) { gap: 0; }
+#brand-name:empty { display: none; }
 #brand-emblem { color: var(--accent); }
 .role-indicator {
   border: 0;
@@ -233,12 +235,12 @@ h3 { font-size: 14px; line-height: 1.5; font-weight: 680; }
 .map-art { position: absolute; inset: 0; background: url('../assets/site-map.svg') center / cover no-repeat; z-index: -2; }
 .map-jm { background-position: left center; transform: scale(1.08); }
 .map-qd { background-position: right center; transform: scale(1.05) scaleX(-1); }
-.map-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, var(--accent-ink) 2%, color-mix(in srgb, var(--accent-ink) 83%, transparent) 19%, color-mix(in srgb, var(--shell) 8%, transparent) 63%, transparent); }
+.map-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, var(--shell) 2%, color-mix(in srgb, var(--shell) 83%, transparent) 19%, color-mix(in srgb, var(--shell) 8%, transparent) 63%, transparent); }
 .map-label { position: absolute; font-size: 9px; color: var(--map-label); letter-spacing: .06em; opacity: .74; pointer-events: none; }
 .map-road { top: 39%; left: 41%; transform: rotate(12deg); }
 .map-zone { top: 19%; left: 32%; }
 .map-dock { top: 57%; right: 12%; }
-.map-meta { position: absolute; top: 11px; left: 12px; display: inline-flex; align-items: center; gap: 5px; background: var(--accent-ink); padding: 5px 7px; border: 1px solid var(--accent-line); border-radius: 6px; color: var(--map-label); font-size: 10px; }
+.map-meta { position: absolute; top: 11px; left: 12px; display: inline-flex; align-items: center; gap: 5px; background: var(--shell); padding: 5px 7px; border: 1px solid var(--accent-line); border-radius: 6px; color: var(--map-label); font-size: 10px; }
 .map-orientation { position: absolute; top: 13px; right: 13px; display: grid; justify-items: center; gap: 1px; color: var(--text); font: 9px var(--mono); }
 .map-marker { position: absolute; left: 60%; top: 27%; width: 22px; height: 22px; border: 1px solid var(--accent-bright); background: var(--accent); border-radius: 50% 50% 50% 3px; transform: rotate(-45deg); display: grid; place-items: center; box-shadow: 0 2px 8px color-mix(in srgb, var(--shadow) 65%, transparent); }
 .map-marker > span { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-ink); }

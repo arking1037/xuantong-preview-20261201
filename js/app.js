@@ -144,8 +144,9 @@ function renderPage(focus = false, keepScroll = false) {
   const previousScroll = screen.scrollTop;
   const renderer = screens[route.name];
   pageKey = history.state?.key;
-  document.querySelector('#brand-name').textContent = BRAND.PRODUCT_NAME;
-  document.title = BRAND.PRODUCT_NAME + ' · 车队管理预览';
+  const productName = String(BRAND.PRODUCT_NAME || '').trim();
+  document.querySelector('#brand-name').textContent = productName;
+  document.title = productName ? productName + ' · 车队管理预览' : '车队管理预览';
   const role = document.querySelector('#role-indicator');
   role.innerHTML = `<i></i><span>${route.driver ? '司机端' : '园区管理'}</span>${icon('down', 13)}`;
   role.setAttribute('aria-label', '查看当前身份');
