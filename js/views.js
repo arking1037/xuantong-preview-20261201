@@ -81,19 +81,20 @@ function mapHero(project) {
 
 function metric(value, label, subtitle, nav, glyph, tone = '') {
   return `<button class="metric ${tone}" type="button" data-nav="${nav}" aria-label="${label} ${value}${subtitle ? ' ' + subtitle : ''}">
-    <span class="metric-top">${icon(glyph, 16)}${icon('diagonal', 12)}</span>
-    <span class="metric-number"><span class="metric-value">${value}</span>${nav === 'tickets' ? '<small>未关闭</small>' : ''}</span><span class="metric-label">${label}</span></button>`;
+    <span class="metric-icon" aria-hidden="true">${icon(glyph, 26)}</span>
+    <span class="metric-figure"><span class="metric-value">${value}</span>${nav === 'tickets' ? '<small class="metric-note">未关闭</small>' : ''}</span>
+    <span class="metric-label">${label}</span></button>`;
 }
 
 function shortcut(label, nav, glyph) {
-  return `<button class="shortcut" type="button" data-nav="${nav}"><span class="tile-icon">${icon(glyph, 20)}</span><strong>${label}</strong>${icon('chevron', 14)}</button>`;
+  return `<button class="shortcut" type="button" data-nav="${nav}"><span class="tile-icon">${icon(glyph, 20)}</span><strong>${label}</strong>${icon('chevron', 16)}</button>`;
 }
 
 function alertRow(item) {
   return row({
     title: item.title, subtitle: `${vehicleById(item.vehicle)?.body || '—'} · ${item.time}`,
     glyph: { 锂电: 'battery', 铅酸: 'battery', ADAS: 'warning', 围栏: 'fence' }[item.type],
-    tone: item.type === 'ADAS' ? 'amber' : 'red', nav: 'alert/' + item.id,
+    tone: item.type === 'ADAS' ? 'pending' : 'red', nav: 'alert/' + item.id,
     trailing: badge(item.resolved ? '已处理' : '待处理') + icon('chevron', 15)
   });
 }
@@ -495,7 +496,7 @@ function driverHome() {
   return heading('司机工作台', `${driver?.name || '司机'} · ${vehicles.length} 台授权车辆`)
     + `<div class="driver-actions">
       ${shortcut('扫码绑定', 'scan', 'scan')}
-      <button type="button" class="shortcut" data-action="new-repair"><span class="tile-icon">${icon('wrench', 20)}</span><strong>故障报修</strong>${icon('chevron', 14)}</button>
+      <button type="button" class="shortcut" data-action="new-repair"><span class="tile-icon">${icon('wrench', 20)}</span><strong>故障报修</strong>${icon('chevron', 16)}</button>
     </div>`
     + section('我的车辆', vehicles.length ? `<div class="panel list">${vehicles.map(item => row({
       title: item.body, subtitle: `${item.brand} · ${site(item.project).name}`, glyph: 'fork', nav: 'vehicle/' + item.id, trailing: icon('chevron', 15)

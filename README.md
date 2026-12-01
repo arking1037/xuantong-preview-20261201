@@ -14,6 +14,6 @@ python3 -m http.server 8920 --bind 127.0.0.1
 
 ## 演示数据与品牌
 
-- 产品名集中在 [js/brand.js](js/brand.js) 的 `BRAND.PRODUCT_NAME`，页面标题、启动标题与两种身份的顶栏共用。颜色集中在 [css/styles.css](css/styles.css) 的 `:root` 变量。
+- 产品名集中在 [js/brand.js](js/brand.js) 的 `BRAND.PRODUCT_NAME`，页面标题、启动标题与两种身份的顶栏共用。颜色集中在 [css/styles.css](css/styles.css) 的 `:root` 变量，强调色为汝窑天青。静态资源使用 `?v=2` 缓存版本。
 - 基础数据维护在 [js/data.js](js/data.js)。合同状态、用车分析以演示日期 2026-12-01 为基准。点检、绑定、合同、报警、司机和工单的修改保存在当前浏览器的本地存储中，两个身份实时共用。浏览器限制本地文件存储时，当前页仍可走完整个流程。
 - 可用浏览器的隐私窗口从初始样例开始。需要固定本地存储来源时，请使用上面的本地预览链接。

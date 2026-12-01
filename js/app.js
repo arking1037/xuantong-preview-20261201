@@ -63,7 +63,7 @@ function contractStatus(contract) {
 }
 
 function statusTone(label) {
-  if (['待接单', '即将到期', '待点检', '普通'].includes(label)) return 'amber';
+  if (['待接单', '即将到期', '待点检', '普通'].includes(label)) return 'pending';
   if (['处理中', '在租', '履约中', '已启用', '已绑定', '已点检'].includes(label)) return 'green';
   if (['待处理', '已越界', '紧急', '高'].includes(label)) return 'red';
   return 'neutral';
@@ -154,7 +154,7 @@ function renderPage(focus = false, keepScroll = false) {
   back.innerHTML = isTab ? '' : `<button class="back-button" data-action="back">${icon('back', 18)}返回</button>`;
   const tabBar = document.querySelector('#tab-bar');
   tabBar.hidden = !isTab;
-  tabBar.innerHTML = tabs.map(([name, label, glyph]) => `<button type="button" class="tab ${name === route.name ? 'active' : ''}" data-nav="${name}" ${name === route.name ? 'aria-current="page"' : ''}>${icon(glyph, 22)}<span>${label}</span></button>`).join('');
+  tabBar.innerHTML = tabs.map(([name, label, glyph]) => `<button type="button" class="tab ${name === route.name ? 'active' : ''}" data-nav="${name}" ${name === route.name ? 'aria-current="page"' : ''}>${icon(glyph, 24)}<span>${label}</span></button>`).join('');
   screen.innerHTML = renderer && (!route.driver || driverRoutes.has(route.name))
     ? renderer(route)
     : missing('页面不可用', route.driver ? 'driver-home' : 'workbench');
@@ -185,7 +185,7 @@ function closeSheet() {
 function projectSheet() {
   openSheet('切换园区', `<div class="stack tight">${SITES.map(item => row({
     title: item.name, subtitle: `${item.city} · ${projectVehicles(item.id).length} 台车辆`, glyph: 'map', action: 'pick-site',
-    value: item.id, trailing: item.id === db.project ? `<span class="text-bronze">${icon('check', 19)}</span>` : ''
+    value: item.id, trailing: item.id === db.project ? `<span class="text-accent">${icon('check', 19)}</span>` : ''
   })).join('')}</div>`);
 }
 
@@ -479,7 +479,7 @@ function fileAsThumbnail(file) {
       canvas.width = Math.max(1, Math.round(img.width * ratio));
       canvas.height = Math.max(1, Math.round(img.height * ratio));
       const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#24262a';
+      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--surface-raised').trim();
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       resolve(canvas.toDataURL('image/jpeg', .74));
@@ -768,6 +768,7 @@ function handleHistory() {
 window.addEventListener('popstate', handleHistory);
 window.addEventListener('hashchange', handleHistory);
 
+document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--shell').trim();
 document.querySelector('#brand-emblem').innerHTML = '<svg viewBox="0 0 30 30" width="29" height="29" fill="none" aria-hidden="true"><path d="m15 2 11.2 6.5v13L15 28 3.8 21.5v-13L15 2Z" stroke="currentColor" stroke-width="1.5"/><path d="M9 11.1 15 7.6l6 3.5-6 3.5-6-3.5Zm0 0v7l6 3.5 6-3.5v-7m-6 3.5v7" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/></svg>';
 document.querySelector('#signals').innerHTML = '<svg width="56" height="13" viewBox="0 0 56 13" fill="none"><path d="M1 10v2h2v-2zm4-3v5h2V7zm4-3v8h2V4zm4-3v11h2V1z" fill="currentColor"/><path d="M21 5a8 8 0 0 1 11 0m-9 2.2a5 5 0 0 1 7 0m-5 2a2 2 0 0 1 3 0" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><rect x="37" y="2.5" width="16" height="8" rx="2" stroke="currentColor" stroke-opacity=".7"/><rect x="39" y="4.5" width="12" height="4" rx="1" fill="currentColor"/><path d="M55 5v3" stroke="currentColor" stroke-linecap="round"/></svg>';
 document.querySelector('#clock').textContent = new Intl.DateTimeFormat('zh-CN', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date());
