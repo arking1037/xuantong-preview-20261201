@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="220" viewBox="0 0 960 220">
+  <view id="warehouse" viewBox="0 0 320 220"/>
+  <view id="instrument" viewBox="320 0 320 220"/>
+  <view id="equipment" viewBox="640 0 320 220"/>
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#68716d"/><stop offset="1" stop-color="#323b39"/></linearGradient>
+    <linearGradient id="metal" x2="1" y2="1"><stop stop-color="#686c66"/><stop offset=".52" stop-color="#303634"/><stop offset="1" stop-color="#131918"/></linearGradient>
+    <linearGradient id="paint" x2="1" y2="1"><stop stop-color="#c39c65"/><stop offset="1" stop-color="#83633e"/></linearGradient>
+    <pattern id="texture" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M1 1h2m2 3h1M1 5h1" stroke="#eee4d4" stroke-opacity=".13"/></pattern>
+  </defs>
+  <g>
+    <path fill="url(#wall)" d="M0 0h320v220H0z"/>
+    <path fill="#525754" d="M0 155h320v65H0z"/>
+    <path fill="#bfb7a0" fill-opacity=".28" d="m216 152 104 39v7l-134-46z"/>
+    <path fill="#303735" d="M0 0h320v20H0zM26 0h13v160H26zm235 0h13v160h-13z"/>
+    <path stroke="#a9aa9d" opacity=".43" fill="none" d="M42 32h216M42 48h216M42 64h216M42 80h216M42 96h216M42 112h216M42 128h216"/>
+    <path fill="#8c8d7f" d="M99 30h97v110H99z"/>
+    <path fill="#c6bfa9" d="M108 38h78v86h-78z"/>
+    <ellipse fill="#2e312e" cx="171" cy="179" rx="118" ry="19"/>
+    <circle cx="108" cy="167" r="23" fill="#202423"/><circle cx="108" cy="167" r="10" fill="#676762"/>
+    <circle cx="194" cy="170" r="26" fill="#202423"/><circle cx="194" cy="170" r="11" fill="#676762"/>
+    <path d="M76 124h71l26 14h39v18H75Z" fill="url(#paint)"/>
+    <path d="m91 123 9-66h78l19 83m-97-73h74m-39 4v58" fill="none" stroke="#252a28" stroke-width="8"/>
+    <path d="M222 55v107h64v6h-78V55z" fill="url(#metal)"/>
+    <path d="M75 134h68v13H75z" fill="#a98451"/>
+    <path d="M0 0h320v220H0z" fill="url(#texture)"/>
+  </g>
+  <g transform="translate(320)">
+    <path fill="url(#metal)" d="M0 0h320v220H0z"/>
+    <path d="m0 153 37-65 256-40 27 24v148H0z" fill="#222826"/>
+    <path d="M50 48q115-19 222 15l15 87q-117 53-245 10z" fill="#464e48" stroke="#727b72" stroke-width="3"/>
+    <path d="M68 70h182l11 75H61z" fill="#151f1d" stroke="#181a18" stroke-width="7"/>
+    <path d="M87 115h79m12 0h58m-143 12h36m7 0h36" stroke="#779481" stroke-width="3"/>
+    <text x="94" y="103" fill="#b1c9a5" font-family="monospace" font-size="24">062.1</text>
+    <path d="M216 90h14v7h-14z" fill="#bca374"/>
+    <circle cx="278" cy="178" r="14" fill="#131716" stroke="#666a61" stroke-width="2"/>
+    <path fill="url(#texture)" d="M0 0h320v220H0z"/>
+  </g>
+  <g transform="translate(640)">
+    <path fill="#414946" d="M0 0h320v220H0z"/>
+    <path fill="url(#metal)" d="M13 0h35v220H13zm246 0h43v220h-43zM0 139h320v81H0z"/>
+    <path d="M41 39h241v23H41zm3 77h240v18H44z" fill="#858477"/>
+    <path d="M73 59h164v87H73z" fill="#252e2b" stroke="#686e62" stroke-width="4"/>
+    <path d="M90 72h76v39H90z" fill="#a29c80"/>
+    <path d="M101 82h47m-47 8h36m-36 7h42" stroke="#514f42" stroke-width="2"/>
+    <path d="M189 79h24v20h-24z" fill="#a46b50"/>
+    <path d="M208 94c55 21 0 53 69 81" fill="none" stroke="#a06b46" stroke-width="7"/>
+    <path d="M0 0h320v220H0z" fill="url(#texture)"/>
+  </g>
+</svg>
