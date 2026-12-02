@@ -87,7 +87,7 @@ function metric(value, label, subtitle, nav, glyph, tone = '') {
 }
 
 function shortcut(label, nav, glyph) {
-  return `<button class="shortcut" type="button" data-nav="${nav}"><span class="tile-icon">${icon(glyph, 20)}</span><strong>${label}</strong>${icon('chevron', 16)}</button>`;
+  return `<button class="shortcut" type="button" data-nav="${nav}"><span class="tile-icon tile-${glyph}">${icon(glyph, 20)}</span><strong>${label}</strong></button>`;
 }
 
 function alertRow(item) {
@@ -496,7 +496,7 @@ function driverHome() {
   return heading('司机工作台', `${driver?.name || '司机'} · ${vehicles.length} 台授权车辆`)
     + `<div class="driver-actions">
       ${shortcut('扫码绑定', 'scan', 'scan')}
-      <button type="button" class="shortcut" data-action="new-repair"><span class="tile-icon">${icon('wrench', 20)}</span><strong>故障报修</strong>${icon('chevron', 16)}</button>
+      <button type="button" class="shortcut" data-action="new-repair"><span class="tile-icon">${icon('wrench', 20)}</span><strong>故障报修</strong></button>
     </div>`
     + section('我的车辆', vehicles.length ? `<div class="panel list">${vehicles.map(item => row({
       title: item.body, subtitle: `${item.brand} · ${site(item.project).name}`, glyph: 'fork', nav: 'vehicle/' + item.id, trailing: icon('chevron', 15)

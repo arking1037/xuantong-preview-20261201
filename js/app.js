@@ -155,7 +155,7 @@ function renderPage(focus = false, keepScroll = false) {
   back.innerHTML = isTab ? '' : `<button class="back-button" data-action="back">${icon('back', 18)}返回</button>`;
   const tabBar = document.querySelector('#tab-bar');
   tabBar.hidden = !isTab;
-  tabBar.innerHTML = tabs.map(([name, label, glyph]) => `<button type="button" class="tab ${name === route.name ? 'active' : ''}" data-nav="${name}" ${name === route.name ? 'aria-current="page"' : ''}>${icon(glyph, 24)}<span>${label}</span></button>`).join('');
+  tabBar.innerHTML = tabs.map(([name, label, glyph]) => `<button type="button" class="tab ${name === route.name ? 'active' : ''}" data-nav="${name}" ${name === route.name ? 'aria-current="page"' : ''}><span class="nav-symbol">${icon(glyph, 22)}</span><span>${label}</span></button>`).join('');
   screen.innerHTML = renderer && (!route.driver || driverRoutes.has(route.name))
     ? renderer(route)
     : missing('页面不可用', route.driver ? 'driver-home' : 'workbench');
