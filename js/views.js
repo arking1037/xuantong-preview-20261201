@@ -79,10 +79,9 @@ function mapHero(project) {
   </button>`;
 }
 
-function metric(value, label, subtitle, nav, glyph, tone = '') {
-  return `<button class="metric ${tone}" type="button" data-nav="${nav}" aria-label="${label} ${value}${subtitle ? ' ' + subtitle : ''}">
-    <span class="metric-icon" aria-hidden="true">${icon(glyph, 26)}</span>
-    <span class="metric-figure"><span class="metric-value">${value}</span>${nav === 'tickets' ? '<small class="metric-note">未关闭</small>' : ''}</span>
+function metric(value, label, nav, tone = '') {
+  return `<button class="metric ${tone}" type="button" data-nav="${nav}" aria-label="${label} ${value}">
+    <span class="metric-value">${value}</span>
     <span class="metric-label">${label}</span></button>`;
 }
 
@@ -104,10 +103,10 @@ function workbench() {
   return heading('车队工作台', '园区车辆与作业概览', projectButton())
     + mapHero(site())
     + `<div class="metrics" aria-label="园区待办">
-      ${metric(alerts.length, '待处理报警', '', 'alerts', 'bell', 'red')}
-      ${metric(pendingChecks().length, '待点检车辆', '', 'checks', 'checkboard')}
-      ${metric(db.fences.filter(item => item.project === db.project).length, '电子围栏', '现有围栏', 'fences', 'fence')}
-      ${metric(openTickets().length, '工单统计', '未关闭工单', 'tickets', 'file')}
+      ${metric(alerts.length, '待处理报警', 'alerts', 'red')}
+      ${metric(pendingChecks().length, '待点检车辆', 'checks')}
+      ${metric(db.fences.filter(item => item.project === db.project).length, '电子围栏', 'fences')}
+      ${metric(openTickets().length, '待处理工单', 'tickets')}
     </div>`
     + section('常用操作', `<div class="shortcuts">${[
       ['车辆定位', 'locate', 'pin'], ['班前点检', 'checks', 'checkboard'],

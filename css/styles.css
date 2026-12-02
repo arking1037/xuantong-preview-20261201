@@ -285,20 +285,18 @@ h3 { font-size: 14px; line-height: 1.5; font-weight: 680; }
 .metric {
   display: grid;
   justify-items: center;
-  align-content: start;
+  align-content: center;
+  row-gap: 8px;
   min-width: 0;
   min-height: 53px;
-  padding: 0 3px;
+  padding: 4px 3px;
   border: 0;
   background: transparent;
   text-align: center;
 }
 .metric + .metric { box-shadow: inset 1px 0 var(--line); }
-.metric-icon { display: none; }
-.metric-figure { display: grid; justify-items: center; min-width: 0; }
 .metric-value { color: var(--text); font-size: 32px; line-height: 31.2px; font-weight: 575; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .metric.red .metric-value { color: var(--danger); }
-.metric-note { color: var(--quiet); font-size: 10px; line-height: 10px; white-space: nowrap; }
 .metric-label { color: var(--muted); font-size: 12px; line-height: 18px; white-space: nowrap; }
 .shortcuts, .driver-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .shortcut { display: flex; align-items: center; width: 100%; gap: 9px; min-width: 0; min-height: 52px; padding: 9px 12px; border: 1px solid var(--line); border-radius: var(--control-radius); background: var(--surface-raised); box-shadow: inset 0 1px var(--surface-rim); text-align: left; }
